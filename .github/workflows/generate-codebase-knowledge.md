@@ -12,9 +12,13 @@ skills:
   - skill: dsanchor/knowledge-base-poc/skills/acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa
     # github-token: ${{ secrets.KNOWLEDGE_BASE_READ_TOKEN }}
 
+pre-agent-steps:
+  - name: Preparar directorio de documentación
+    run: mkdir -p docs/codebase
+
 tools:
   edit:
-  bash: ["python3:*", "git log:*", "git rev-parse:*", "git status:*", "ls", "cat", "rg:*"]
+  bash: ["python3:*", "git log:*", "git rev-parse:*", "git status:*", "ls", "cat", "rg:*", "rm .codebase-scan.txt"]
 
 safe-outputs:
   report-failed-jobs: false
@@ -54,6 +58,8 @@ a proyectos reales o potenciales. Describe solo el código y su dominio ficticio
 Si falta información, márcala [TODO] o [ASK USER]; no esperes una respuesta
 interactiva ni inventes una. Incluye las preguntas pendientes en la PR.
 No incluyas el archivo temporal de scan, secretos, código ni otros archivos.
+Al terminar la validación, elimina el archivo temporal desde la raíz con el
+comando exacto `rm .codebase-scan.txt`, ejecutado por separado.
 
 Si los documentos cambian, solicita una única PR borrador mediante
 create_pull_request en este repositorio. Incluye el SHA de código analizado,
