@@ -1,0 +1,94 @@
+name: Publish codebase knowledge to Azure Blob
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - docs/codebase/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish-codebase-knowledge-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate Azure configuration
+        env:
+          BRAIN_AZURE_CLIENT_ID: ${{ vars.BRAIN_AZURE_CLIENT_ID }}
+          BRAIN_AZURE_TENANT_ID: ${{ vars.BRAIN_AZURE_TENANT_ID }}
+          BRAIN_AZURE_SUBSCRIPTION_ID: ${{ vars.BRAIN_AZURE_SUBSCRIPTION_ID }}
+          BRAIN_STORAGE_ACCOUNT_NAME: ${{ vars.BRAIN_STORAGE_ACCOUNT_NAME }}
+        run: |
+          set -euo pipefail
+          if [ -z "$BRAIN_AZURE_CLIENT_ID" ] || [ -z "$BRAIN_AZURE_TENANT_ID" ] || \
+             [ -z "$BRAIN_AZURE_SUBSCRIPTION_ID" ] || [ -z "$BRAIN_STORAGE_ACCOUNT_NAME" ]; then
+            echo "::error::Set the BRAIN_AZURE_CLIENT_ID, BRAIN_AZURE_TENANT_ID, BRAIN_AZURE_SUBSCRIPTION_ID, and BRAIN_STORAGE_ACCOUNT_NAME repository variables."
+            exit 1
+          fi
+
+      - name: Sign in to Azure with OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.BRAIN_AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.BRAIN_AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.BRAIN_AZURE_SUBSCRIPTION_ID }}
+
+      - name: Publish allowlisted documents
+        env:
+          BRAIN_STORAGE_ACCOUNT_NAME: ${{ vars.BRAIN_STORAGE_ACCOUNT_NAME }}
+          REPOSITORY_NAME: ${{ github.event.repository.name }}
+        run: |
+          set -euo pipefail
+          container_name="github-knowledge"
+          files=(
+            ARCHITECTURE.md
+            CONVENTIONS.md
+            INTEGRATIONS.md
+            STACK.md
+            STRUCTURE.md
+          )
+
+          for file in "${files[@]}"; do
+            local_path="docs/codebase/$file"
+            blob_name="$REPOSITORY_NAME/$file"
+
+            if [ -f "$local_path" ]; then
+              az storage blob upload \
+                --account-name "$BRAIN_STORAGE_ACCOUNT_NAME" \
+                --container-name "$container_name" \
+                --name "$blob_name" \
+                --file "$local_path" \
+                --auth-mode login \
+                --overwrite true \
+                --only-show-errors
+            else
+              exists="$(az storage blob exists \
+                --account-name "$BRAIN_STORAGE_ACCOUNT_NAME" \
+                --container-name "$container_name" \
+                --name "$blob_name" \
+                --auth-mode login \
+                --query exists \
+                --output tsv \
+                --only-show-errors)"
+              if [ "$exists" = "true" ]; then
+                az storage blob delete \
+                  --account-name "$BRAIN_STORAGE_ACCOUNT_NAME" \
+                  --container-name "$container_name" \
+                  --name "$blob_name" \
+                  --auth-mode login \
+                  --delete-snapshots include \
+                  --only-show-errors
+              fi
+            fi
+          done
