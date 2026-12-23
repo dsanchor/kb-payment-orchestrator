@@ -15,10 +15,19 @@ skills:
 pre-agent-steps:
   - name: Preparar directorio de documentación
     run: mkdir -p docs/codebase
+  - name: Configurar identidad Git local
+    run: |
+      git config --local user.name "github-actions[bot]"
+      git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+post-steps:
+  - name: Limpiar scan temporal
+    if: always()
+    run: rm -f -- .codebase-scan.txt
 
 tools:
   edit:
-  bash: ["python3:*", "git log:*", "git rev-parse:*", "git status:*", "ls", "cat", "rg:*", "rm .codebase-scan.txt"]
+  bash: ["python3:*", "git log:*", "git rev-parse:*", "git status:*", "ls", "cat", "rg:*"]
 
 safe-outputs:
   report-failed-jobs: false
@@ -48,8 +57,9 @@ Trabaja exclusivamente sobre el repositorio y commit que se han descargado.
 Registra el SHA analizado mediante git rev-parse HEAD y lee el SHA del skill
 configurado en .github/workflows/generate-codebase-knowledge.md.
 
-Sigue el contrato completo del skill: inspecciona el código y la configuración,
-ejecuta su scan desde la raíz y mantén los siete documentos de docs/codebase/.
+Sigue el skill: inspecciona el código y la configuración, ejecuta su scan desde
+la raíz y mantén los siete documentos de docs/codebase/. La limpieza del scan
+es la única excepción: la realiza el paso post-steps después de tu ejecución.
 Sustenta las afirmaciones con rutas concretas y, cuando sea posible, líneas.
 No infieras requisitos ni intención de negocio no confirmados.
 No incluyas nombres de organizaciones cliente, datos de clientes ni referencias
@@ -58,11 +68,13 @@ a proyectos reales o potenciales. Describe solo el código y su dominio ficticio
 Si falta información, márcala [TODO] o [ASK USER]; no esperes una respuesta
 interactiva ni inventes una. Incluye las preguntas pendientes en la PR.
 No incluyas el archivo temporal de scan, secretos, código ni otros archivos.
-Al terminar la validación, elimina el archivo temporal desde la raíz con el
-comando exacto `rm .codebase-scan.txt`, ejecutado por separado.
+No intentes borrar el scan: lo limpiará el workflow después de tu ejecución.
 
-Si los documentos cambian, solicita una única PR borrador mediante
-create_pull_request en este repositorio. Incluye el SHA de código analizado,
-el SHA del skill configurado, las evidencias y las limitaciones. No hagas merge.
+Si los documentos cambian, crea una rama local y añade únicamente los siete
+archivos permitidos con git add. Haz el commit con git commit -m, sin opciones
+git -c; ejecuta cada comando Git por separado. Solicita después una única PR
+borrador mediante create_pull_request en este repositorio. Incluye el SHA de
+código analizado, el SHA del skill configurado, las evidencias y las
+limitaciones. No hagas merge ni incluyas el scan en el commit.
 Si no hay cambios, finaliza sin crear PR. Si no puedes completar el análisis,
 informa del error y no solicites una PR parcial como si hubiera tenido éxito.
