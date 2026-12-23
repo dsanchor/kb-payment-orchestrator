@@ -1,0 +1,62 @@
+---
+on:
+  workflow_dispatch:
+
+engine: copilot
+
+permissions:
+  contents: read
+  copilot-requests: write
+
+skills:
+  - skill: dsanchor/knowledge-base-poc/skills/acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa
+    # github-token: ${{ secrets.KNOWLEDGE_BASE_READ_TOKEN }}
+
+tools:
+  edit:
+  bash: ["python3:*", "git log:*", "git rev-parse:*", "git status:*", "ls", "cat", "rg:*"]
+
+safe-outputs:
+  report-failed-jobs: false
+  create-pull-request:
+    title-prefix: "[knowledge] "
+    draft: true
+    max: 1
+    if-no-changes: ignore
+    fallback-as-issue: false
+    max-patch-files: 7
+    allowed-files:
+      - docs/codebase/STACK.md
+      - docs/codebase/STRUCTURE.md
+      - docs/codebase/ARCHITECTURE.md
+      - docs/codebase/CONVENTIONS.md
+      - docs/codebase/INTEGRATIONS.md
+      - docs/codebase/TESTING.md
+      - docs/codebase/CONCERNS.md
+
+timeout-minutes: 30
+---
+
+# Generar conocimiento del repositorio
+
+Utiliza el skill acquire-codebase-knowledge instalado para esta ejecución.
+Trabaja exclusivamente sobre el repositorio y commit que se han descargado.
+Registra el SHA analizado mediante git rev-parse HEAD y lee el SHA del skill
+configurado en .github/workflows/generate-codebase-knowledge.md.
+
+Sigue el contrato completo del skill: inspecciona el código y la configuración,
+ejecuta su scan desde la raíz y mantén los siete documentos de docs/codebase/.
+Sustenta las afirmaciones con rutas concretas y, cuando sea posible, líneas.
+No infieras requisitos ni intención de negocio no confirmados.
+No incluyas nombres de organizaciones cliente, datos de clientes ni referencias
+a proyectos reales o potenciales. Describe solo el código y su dominio ficticio.
+
+Si falta información, márcala [TODO] o [ASK USER]; no esperes una respuesta
+interactiva ni inventes una. Incluye las preguntas pendientes en la PR.
+No incluyas el archivo temporal de scan, secretos, código ni otros archivos.
+
+Si los documentos cambian, solicita una única PR borrador mediante
+create_pull_request en este repositorio. Incluye el SHA de código analizado,
+el SHA del skill configurado, las evidencias y las limitaciones. No hagas merge.
+Si no hay cambios, finaliza sin crear PR. Si no puedes completar el análisis,
+informa del error y no solicites una PR parcial como si hubiera tenido éxito.
