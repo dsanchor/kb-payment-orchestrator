@@ -1,6 +1,6 @@
 # Codebase Structure
 
-> Código analizado: `ff081ae9d387d9791783fa4cf320557007eed6f3` · Skill: `acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
+> Código analizado: `4f050173d8d7c6a49fa7134f61cccfcb301f7b01` · Skill: `acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
 
 ## Core Sections (Required)
 
@@ -13,7 +13,7 @@
 | `src/test/java/com/example/bank/payment/` | Un único fichero de test (`TransferServiceTest`) | src/test/java/com/example/bank/payment/TransferServiceTest.java |
 | `pom.xml` | Build Maven (Java 17, Spring Boot 3.4.3) | pom.xml:3-5 |
 | `docs/codebase/` | Siete documentos generados por el skill `acquire-codebase-knowledge`. Se regeneran en cada ejecución | `git ls-files docs` |
-| `docs/graph/` | `RELATIONSHIPS.md`, generado por el skill `map-repository-relationships` (contrato 2.0) | `git ls-files docs`; docs/graph/RELATIONSHIPS.md |
+| `docs/graph/` | `RELATIONSHIPS.md`, generado por el skill `map-repository-relationships` (contrato 3.0) | `git ls-files docs`; docs/graph/RELATIONSHIPS.md |
 | `.github/workflows/` | `generate-codebase-knowledge.md` y su lock generado `.lock.yml`; `publish-codebase-docs.yml` (publicación en Azure Blob) | `git ls-files .github`; .gitattributes:1 |
 | `.github/skills/acquire-codebase-knowledge/` | Skill instalado para esta ejecución. Sin seguimiento en git (`git status` muestra `??`) | `git status --short` |
 | `.github/skills/map-repository-relationships/` | Skill instalado para esta ejecución. Sin seguimiento en git | `git status --short` |

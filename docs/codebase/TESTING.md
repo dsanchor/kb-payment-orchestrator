@@ -1,6 +1,6 @@
 # Testing Patterns
 
-> Código analizado: `ff081ae9d387d9791783fa4cf320557007eed6f3` · Skill: `acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
+> Código analizado: `4f050173d8d7c6a49fa7134f61cccfcb301f7b01` · Skill: `acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
 
 ## Core Sections (Required)
 
@@ -49,7 +49,7 @@ Escenarios no cubiertos por ningún test (todos en TransferService.java): `REVIE
   - Sin tests de los estados `REVIEW`, `REJECTED` ni de conflicto de ID.
   - Sin tests de `TransferRepository`.
   - No se detecta inestabilidad. No hay anotaciones de test marcadas como ignoradas.
-  - No hay workflow de CI que ejecute `mvn test`. Solo existe `generate-codebase-knowledge.md` en `.github/workflows/`. [ASK USER]
+  - No hay workflow de CI que ejecute `mvn test`. Los workflows de `.github/workflows/` son `generate-codebase-knowledge.md` y `publish-codebase-docs.yml`, ninguno ejecuta tests. [ASK USER]
 
 ### 6) Evidence
 
