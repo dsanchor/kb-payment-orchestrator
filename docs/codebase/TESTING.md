@@ -1,6 +1,6 @@
 # Testing Patterns
 
-> Código analizado: `e8604449b9b7b7dce6123eac6d0010cb8ea81562`
+> Código analizado: `5a1c4d8a9844031a2d2801ad206af3cbad825ff6` · Skill: `acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
 
 ## Core Sections (Required)
 
@@ -35,7 +35,7 @@ Escenarios no cubiertos por ningún test (todos en TransferService.java): `REVIE
 
 ### 4) Mocking and Isolation Strategy
 
-- Main mocking approach: `@MockitoBean BankingClient client` (TransferServiceTest.java:25). Las respuestas se definen con `when(...)` por test (30-31, 49-50).
+- Mocking approach: `@MockitoBean BankingClient client` (TransferServiceTest.java:25). Las respuestas se definen con `when(...)` por test (29-31, 47-49).
 - Isolation guarantees: H2 en memoria `payments-test` con `DB_CLOSE_DELAY=-1` (TransferServiceTest.java:22). El contexto y la base de datos se comparten entre tests de la misma clase. No hay `@Transactional`, `@DirtiesContext` ni limpieza explícita. Cada test usa un ID distinto (`T1` en líneas 34 y 38, `T2` en líneas 52 y 55), pero esto no está forzado por ningún mecanismo.
 - Common failure mode in tests: dependencia del orden o del estado compartido de H2 si se añaden tests con el mismo ID. Los dos tests verifican `book` y `notifyCompleted` con `verify(client, times(n))` (TransferServiceTest.java:40-42, 57-58), así que añadir llamadas rompe las aserciones.
 

@@ -1,6 +1,6 @@
 # Codebase Structure
 
-> Código analizado: `e8604449b9b7b7dce6123eac6d0010cb8ea81562`
+> Código analizado: `5a1c4d8a9844031a2d2801ad206af3cbad825ff6` · Skill: `acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
 
 ## Core Sections (Required)
 
@@ -12,9 +12,11 @@
 | `src/main/resources/` | `application.properties`: puerto, H2 y URLs de servicios | src/main/resources/application.properties:1-8 |
 | `src/test/java/com/example/bank/payment/` | Un único fichero de test (`TransferServiceTest`) | src/test/java/com/example/bank/payment/TransferServiceTest.java |
 | `pom.xml` | Build Maven (Java 17, Spring Boot 3.4.3) | pom.xml:3-5 |
-| `docs/codebase/` | Destino de esta documentación. Estaba vacío antes de esta ejecución | `ls -la docs/codebase` |
-| `.github/workflows/` | Workflow `generate-codebase-knowledge.md` y su lock generado `.lock.yml` | `ls .github/workflows`; .gitattributes:1 |
+| `docs/codebase/` | Siete documentos generados por el skill `acquire-codebase-knowledge`. Se regeneran en cada ejecución | `git ls-files docs` |
+| `docs/graph/` | `RELATIONSHIPS.md`, generado por el skill `map-repository-relationships`. En el commit analizado el directorio estaba vacío | `ls -la docs/graph` |
+| `.github/workflows/` | `generate-codebase-knowledge.md` y su lock generado `.lock.yml`; `publish-codebase-docs.yml` (publicación en Azure Blob) | `git ls-files .github`; .gitattributes:1 |
 | `.github/skills/acquire-codebase-knowledge/` | Skill instalado para esta ejecución. Sin seguimiento en git (`git status` muestra `??`) | `git status --short` |
+| `.github/skills/map-repository-relationships/` | Skill instalado para esta ejecución. Sin seguimiento en git | `git status --short` |
 | `.github/skills/agentic-workflows/` | Skill `SKILL.md` versionado en git | `git ls-files` |
 | `.github/aw/actions-lock.json` | Lock de acciones de gh-aw | .github/aw/actions-lock.json |
 | `.vscode/settings.json` | Solo activa el soporte de markdown de Copilot | .vscode/settings.json:1-5 |
@@ -47,7 +49,7 @@ No hay README, `.gitignore`, Dockerfile ni directorio `tests/` a nivel raíz.
 
 ### 5) Evidence
 
-- `git ls-files` (lista de 15 ficheros rastreados)
+- `git ls-files` (ficheros rastreados en el commit analizado)
 - pom.xml
 - src/main/java/com/example/bank/payment/PaymentApplication.java
 - src/main/resources/application.properties
