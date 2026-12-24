@@ -11,7 +11,7 @@ permissions:
 skills:
   - skill: dsanchor/knowledge-base-poc/skills/acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa
     # github-token: ${{ secrets.KNOWLEDGE_BASE_READ_TOKEN }}
-  - skill: dsanchor/knowledge-base-poc/skills/map-repository-relationships@c68399d6cbf295fdebf29b45e361f3d949beacf4
+  - skill: dsanchor/knowledge-base-poc/skills/map-repository-relationships@7f808993b0ff251abd0afcbaa300796fd08dff18
     # github-token: ${{ secrets.KNOWLEDGE_BASE_READ_TOKEN }}
 
 pre-agent-steps:
