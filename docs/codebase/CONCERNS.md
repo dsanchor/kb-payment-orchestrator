@@ -1,6 +1,6 @@
 # Codebase Concerns
 
-> Código analizado: `4f050173d8d7c6a49fa7134f61cccfcb301f7b01` · Skill: `acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
+> Código analizado: `0a24d34d2244e2dbf925fd985b452dcc5821001f` · Skill: `acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
 
 ## Core Sections (Required)
 
@@ -20,7 +20,7 @@
 | low | Logs con `ex.getMessage()` del upstream sin redacción | TransferService.java:58 | Posible filtrado de detalles internos en logs | Revisar qué contiene el mensaje [TODO] |
 | low | Las URL de los servicios apuntan a `localhost` por HTTP, sin perfiles | application.properties:6-8 | Configuración no preparada para despliegue | Documentar la sobrescritura por entorno [ASK USER] |
 | low | No hay `.gitignore`. `data/` (H2) y `target/` (Maven) no están excluidos | Ausencia de `.gitignore` en la raíz; application.properties:3 | Riesgo de subir datos o artefactos | Añadir `.gitignore` |
-| low | Sin ejecución de tests en CI | `.github/workflows/` contiene `generate-codebase-knowledge.md` y `publish-codebase-docs.yml`; ninguno ejecuta `mvn test` | Regresiones sin detectar | Añadir un workflow con `mvn test` [ASK USER] |
+| low | Sin ejecución de tests en CI | `.github/workflows/` contiene `generate-codebase-knowledge.md` (y su `.lock.yml`) y `publish-codebase-docs.yml`; ninguno ejecuta `mvn test` | Regresiones sin detectar | Añadir un workflow con `mvn test` [ASK USER] |
 
 ### 2) Technical Debt
 
@@ -59,7 +59,7 @@
 
 | Area | Why fragile | Churn signal | Safe change strategy |
 |------|-------------|-------------|----------------------|
-| `TransferService.processSteps` (TransferService.java:64-107) | Máquina de estados con efectos externos y persistencia intermedia | Scan: el clon es superficial (1 commit, `4f05017`); no hay historial para medir churn. [TODO: historial completo] | Añadir tests por transición antes de tocar el flujo; no cambiar los `operationId` ni los estados existentes |
+| `TransferService.processSteps` (TransferService.java:64-107) | Máquina de estados con efectos externos y persistencia intermedia | Scan: el clon es superficial (1 commit, `0a24d34`); no hay historial para medir churn. [TODO: historial completo] | Añadir tests por transición antes de tocar el flujo; no cambiar los `operationId` ni los estados existentes |
 | `BankingClient` (BankingClient.java:15-19) | Los records reflejan el contrato JSON de los servicios externos | Sin datos de churn | Cambiar un record solo junto con el contrato del servicio externo |
 
 ### 6) `[ASK USER]` Questions
