@@ -1,6 +1,6 @@
 # Codebase Concerns
 
-> Código analizado: `5a1c4d8a9844031a2d2801ad206af3cbad825ff6` · Skill: `acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
+> Código analizado: `ff081ae9d387d9791783fa4cf320557007eed6f3` · Skill: `acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
 
 ## Core Sections (Required)
 
@@ -27,7 +27,7 @@
 | Debt item | Why it exists | Where | Risk if ignored | Suggested fix |
 |-----------|---------------|-------|-----------------|---------------|
 | `synchronized` global en `submit` | Garantizar la coherencia dentro de una instancia | TransferService.java:30 | Cuello de botella y falsa sensación de seguridad entre instancias | Bloqueo por ID o control en BD |
-| `processSteps` como una sola máquina de estados con llamadas externas en medio | Simplicidad inicial | TransferService.java:64-106 | Cambios difíciles de razonar | Pruebas por transición antes de cambiar el flujo |
+| `processSteps` como una sola máquina de estados con llamadas externas en medio | Simplicidad inicial | TransferService.java:64-107 | Cambios difíciles de razonar | Pruebas por transición antes de cambiar el flujo |
 | Setter `setDestinationCustomerId` fuera del patrón de transiciones | Asignación directa del dato | Transfer.java:43 | Mutación del estado sin `updatedAt` | Hacer el campo parte de `transition` o de un método de dominio |
 | Lógica de error duplicada en `process` | Dos ramas `catch` casi iguales | TransferService.java:47-60 | Divergencia al cambiar un caso | Extraer un método común |
 | Servicio con `ResponseStatusException` | Atajo para devolver códigos HTTP | TransferService.java:14, 26, 32, 39 | Capa de servicio acoplada a HTTP | Excepciones de dominio y traducción en el controlador |
@@ -59,7 +59,7 @@
 
 | Area | Why fragile | Churn signal | Safe change strategy |
 |------|-------------|-------------|----------------------|
-| `TransferService.processSteps` (TransferService.java:64-106) | Máquina de estados con efectos externos y persistencia intermedia | Scan: el clon es superficial (1 commit, `5a1c4d8`); no hay historial para medir churn. [TODO: historial completo] | Añadir tests por transición antes de tocar el flujo; no cambiar los `operationId` ni los estados existentes |
+| `TransferService.processSteps` (TransferService.java:64-107) | Máquina de estados con efectos externos y persistencia intermedia | Scan: el clon es superficial (1 commit, `ff081ae`); no hay historial para medir churn. [TODO: historial completo] | Añadir tests por transición antes de tocar el flujo; no cambiar los `operationId` ni los estados existentes |
 | `BankingClient` (BankingClient.java:15-19) | Los records reflejan el contrato JSON de los servicios externos | Sin datos de churn | Cambiar un record solo junto con el contrato del servicio externo |
 
 ### 6) `[ASK USER]` Questions

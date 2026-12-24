@@ -1,6 +1,6 @@
 # Architecture
 
-> Código analizado: `5a1c4d8a9844031a2d2801ad206af3cbad825ff6` · Skill: `acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
+> Código analizado: `ff081ae9d387d9791783fa4cf320557007eed6f3` · Skill: `acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
 
 ## Core Sections (Required)
 
@@ -21,7 +21,7 @@ POST /api/v1/transfers -> TransferController.submit -> TransferService.submit ->
 
 1. `TransferController.submit` valida el cuerpo con `@Valid` (TransferController.java:26-31, 35) y delega en el servicio (36-37).
 2. `TransferService.submit` (TransferService.java:30-41) rechaza cuentas iguales (32). Crea la transferencia en `RECEIVED` o exige que los datos coincidan con la existente; si no coinciden, responde 409 (33-39).
-3. `process` (44-62) ejecuta `processSteps` (64-106). En `RECEIVED` lee las dos cuentas (66-67), valida (68-74), consulta riesgo (76) y decide `REVIEW`, `REJECTED` o `PENDING_DEBIT` (77-87).
+3. `process` (44-62) ejecuta `processSteps` (64-107). En `RECEIVED` lee las dos cuentas (66-67), valida (68-74), consulta riesgo (76) y decide `REVIEW`, `REJECTED` o `PENDING_DEBIT` (77-87).
 4. En `PENDING_DEBIT` llama a `book` sobre la cuenta origen con `operationId` `<id>-debit` (88-92) y pasa a `PENDING_CREDIT`. En `PENDING_CREDIT` abona la cuenta destino con `<id>-credit` (94-98) y pasa a `COMPLETED`.
 5. Si está `COMPLETED` con notificación `PENDING`, envía la notificación y la marca como `ACCEPTED` (100-104).
 6. Errores upstream: `process` conserva el estado y guarda un `reason` (`UPSTREAM_HTTP_<código>` o `UPSTREAM_UNAVAILABLE`) (47-60). Un 409 en `PENDING_DEBIT` pasa a `REJECTED` con `DEBIT_REJECTED` (50-51).
@@ -44,7 +44,7 @@ POST /api/v1/transfers -> TransferController.submit -> TransferService.submit ->
 | Repository (Spring Data) | TransferRepository.java:7 | Acceso a datos sin SQL manual |
 | Adapter (cliente REST) | BankingClient.java:13-55 | Aislar las tres APIs externas del servicio |
 | DTO como `record` | TransferController.java:26-31; BankingClient.java:15-19 | Payloads inmutables |
-| Máquina de estados con enum | Transfer.java:16, 40-42; TransferService.java:64-106 | Estados de la transferencia y reanudación tras fallos |
+| Máquina de estados con enum | Transfer.java:16, 40-42; TransferService.java:64-107 | Estados de la transferencia y reanudación tras fallos |
 | Inyección por constructor | TransferService.java:21-23; BankingClient.java:25-28; TransferController.java:32-33 | DI de Spring; beans singleton por defecto |
 | Clave de idempotencia aportada por el cliente | TransferController.java:26; TransferService.java:33-39 | Reintentos seguros con el mismo `id` |
 | Bloqueo optimista | Transfer.java:30 (`@Version`) | Control de concurrencia de JPA. No hay manejo explícito de la excepción |
