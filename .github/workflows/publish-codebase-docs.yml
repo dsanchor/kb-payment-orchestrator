@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - docs/codebase/**
+      - docs/graph/**
   workflow_dispatch:
 
 permissions:
@@ -29,11 +30,13 @@ jobs:
           BRAIN_AZURE_TENANT_ID: ${{ vars.BRAIN_AZURE_TENANT_ID }}
           BRAIN_AZURE_SUBSCRIPTION_ID: ${{ vars.BRAIN_AZURE_SUBSCRIPTION_ID }}
           BRAIN_STORAGE_ACCOUNT_NAME: ${{ vars.BRAIN_STORAGE_ACCOUNT_NAME }}
+          BRAIN_GRAPH_STORAGE_ACCOUNT_NAME: ${{ vars.BRAIN_GRAPH_STORAGE_ACCOUNT_NAME }}
         run: |
           set -euo pipefail
           if [ -z "$BRAIN_AZURE_CLIENT_ID" ] || [ -z "$BRAIN_AZURE_TENANT_ID" ] || \
-             [ -z "$BRAIN_AZURE_SUBSCRIPTION_ID" ] || [ -z "$BRAIN_STORAGE_ACCOUNT_NAME" ]; then
-            echo "::error::Set the BRAIN_AZURE_CLIENT_ID, BRAIN_AZURE_TENANT_ID, BRAIN_AZURE_SUBSCRIPTION_ID, and BRAIN_STORAGE_ACCOUNT_NAME repository variables."
+             [ -z "$BRAIN_AZURE_SUBSCRIPTION_ID" ] || [ -z "$BRAIN_STORAGE_ACCOUNT_NAME" ] || \
+             [ -z "$BRAIN_GRAPH_STORAGE_ACCOUNT_NAME" ]; then
+            echo "::error::Set the BRAIN_AZURE_CLIENT_ID, BRAIN_AZURE_TENANT_ID, BRAIN_AZURE_SUBSCRIPTION_ID, BRAIN_STORAGE_ACCOUNT_NAME, and BRAIN_GRAPH_STORAGE_ACCOUNT_NAME repository variables."
             exit 1
           fi
 
@@ -104,3 +107,38 @@ jobs:
               fi
             fi
           done
+
+      - name: Publish graph relationships
+        env:
+          BRAIN_GRAPH_STORAGE_ACCOUNT_NAME: ${{ vars.BRAIN_GRAPH_STORAGE_ACCOUNT_NAME }}
+          REPOSITORY_FULL_NAME: ${{ github.repository }}
+          REPOSITORY_SERVER_URL: ${{ github.server_url }}
+          PUBLICATION_BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          local_path="docs/graph/RELATIONSHIPS.md"
+          blob_name="github/$REPOSITORY_FULL_NAME/RELATIONSHIPS.md"
+          container_name="graph-knowledge"
+          if [ -f "$local_path" ]; then
+            publication_file="$(mktemp "${RUNNER_TEMP}/graph-knowledge.XXXXXXXX")"
+            trap 'rm -f -- "$publication_file"' EXIT
+            {
+              printf '> Repositorio GitHub: `%s`\n' "$REPOSITORY_FULL_NAME"
+              printf '> URL: %s/%s\n' "$REPOSITORY_SERVER_URL" "$REPOSITORY_FULL_NAME"
+              printf '> Rama de publicación: `%s`\n' "$PUBLICATION_BRANCH"
+              printf '> Documento: `%s`\n\n' "$local_path"
+              cat "$local_path"
+            } > "$publication_file"
+            az storage blob upload --account-name "$BRAIN_GRAPH_STORAGE_ACCOUNT_NAME" \
+              --container-name "$container_name" --name "$blob_name" --file "$publication_file" \
+              --content-type text/markdown --auth-mode login --overwrite true --only-show-errors
+          else
+            exists="$(az storage blob exists --account-name "$BRAIN_GRAPH_STORAGE_ACCOUNT_NAME" \
+              --container-name "$container_name" --name "$blob_name" --auth-mode login \
+              --query exists --output tsv --only-show-errors)"
+            if [ "$exists" = "true" ]; then
+              az storage blob delete --account-name "$BRAIN_GRAPH_STORAGE_ACCOUNT_NAME" \
+                --container-name "$container_name" --name "$blob_name" --auth-mode login \
+                --delete-snapshots include --only-show-errors
+            fi
+          fi
