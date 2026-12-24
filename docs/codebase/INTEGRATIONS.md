@@ -1,6 +1,6 @@
 # External Integrations
 
-> Código analizado: `ff081ae9d387d9791783fa4cf320557007eed6f3` · Skill: `acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
+> Código analizado: `4f050173d8d7c6a49fa7134f61cccfcb301f7b01` · Skill: `acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
 
 ## Core Sections (Required)
 
@@ -45,7 +45,7 @@ Todas las llamadas salen de `BankingClient` (src/main/java/com/example/bank/paym
 | System | Type | Purpose | Auth model | Evidence |
 |--------|------|---------|------------|----------|
 | Azure Blob Storage | Almacenamiento de objetos | `publish-codebase-docs.yml` sube cinco documentos (`ARCHITECTURE`, `CONVENTIONS`, `INTEGRATIONS`, `STACK`, `STRUCTURE`) al contenedor `github-knowledge` y `docs/graph/RELATIONSHIPS.md` al contenedor `graph-knowledge`. `TESTING.md` y `CONCERNS.md` no se publican. Solo en `main` | OIDC con `azure/login@v2`; nombres de cuenta y de cliente leídos de variables de repositorio (`vars.*`), sin valores en el código | .github/workflows/publish-codebase-docs.yml:3-14, 44, 46-48, 58, 81, 121, 132 |
-| Skills de GitHub externos | Dependencia de tooling (no runtime) | `generate-codebase-knowledge.md` carga los skills `acquire-codebase-knowledge` y `map-repository-relationships` del repositorio `dsanchor/knowledge-base-poc`, fijados por SHA | Token de lectura opcional, comentado | .github/workflows/generate-codebase-knowledge.md:11-14 |
+| Skills de GitHub externos | Dependencia de tooling (no runtime) | `generate-codebase-knowledge.md` carga los skills `acquire-codebase-knowledge` y `map-repository-relationships` del repositorio `dsanchor/knowledge-base-poc`, fijados por SHA | Token de lectura opcional, comentado | .github/workflows/generate-codebase-knowledge.md:12-15 |
 
 ### 7) Evidence
 

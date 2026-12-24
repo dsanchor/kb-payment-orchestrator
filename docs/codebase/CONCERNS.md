@@ -1,6 +1,6 @@
 # Codebase Concerns
 
-> Código analizado: `ff081ae9d387d9791783fa4cf320557007eed6f3` · Skill: `acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
+> Código analizado: `4f050173d8d7c6a49fa7134f61cccfcb301f7b01` · Skill: `acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa`
 
 ## Core Sections (Required)
 
@@ -59,7 +59,7 @@
 
 | Area | Why fragile | Churn signal | Safe change strategy |
 |------|-------------|-------------|----------------------|
-| `TransferService.processSteps` (TransferService.java:64-107) | Máquina de estados con efectos externos y persistencia intermedia | Scan: el clon es superficial (1 commit, `ff081ae`); no hay historial para medir churn. [TODO: historial completo] | Añadir tests por transición antes de tocar el flujo; no cambiar los `operationId` ni los estados existentes |
+| `TransferService.processSteps` (TransferService.java:64-107) | Máquina de estados con efectos externos y persistencia intermedia | Scan: el clon es superficial (1 commit, `4f05017`); no hay historial para medir churn. [TODO: historial completo] | Añadir tests por transición antes de tocar el flujo; no cambiar los `operationId` ni los estados existentes |
 | `BankingClient` (BankingClient.java:15-19) | Los records reflejan el contrato JSON de los servicios externos | Sin datos de churn | Cambiar un record solo junto con el contrato del servicio externo |
 
 ### 6) `[ASK USER]` Questions
