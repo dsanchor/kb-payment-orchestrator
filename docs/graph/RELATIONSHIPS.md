@@ -10,7 +10,7 @@
 | Propietario/repositorio | `dsanchor/kb-payment-orchestrator` |
 | URL | https://github.com/dsanchor/kb-payment-orchestrator |
 | Documento fuente | `docs/graph/RELATIONSHIPS.md` |
-| Commit analizado (código) | `4f050173d8d7c6a49fa7134f61cccfcb301f7b01` |
+| Commit analizado (código) | `0a24d34d2244e2dbf925fd985b452dcc5821001f` |
 | Fecha de extracción | 2026-12-24 |
 
 ## 2. Relaciones respaldadas
