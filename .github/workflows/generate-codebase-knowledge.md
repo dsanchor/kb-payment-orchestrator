@@ -11,7 +11,7 @@ permissions:
 skills:
   - skill: dsanchor/knowledge-base-poc/skills/acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa
     # github-token: ${{ secrets.KNOWLEDGE_BASE_READ_TOKEN }}
-  - skill: dsanchor/knowledge-base-poc/skills/map-repository-relationships@006318fa22ded6e9c3336798c18ad1399cc4c3f7
+  - skill: dsanchor/knowledge-base-poc/skills/map-repository-relationships@e58e77026e92f706a7aa1ea811523e7db49b1619
     # github-token: ${{ secrets.KNOWLEDGE_BASE_READ_TOKEN }}
 
 pre-agent-steps:
@@ -65,14 +65,16 @@ Sigue el skill: inspecciona el código y la configuración, ejecuta su scan desd
 la raíz y mantén los siete documentos de docs/codebase/. La limpieza del scan
 es la única excepción: la realiza el paso post-steps después de tu ejecución.
 Usa map-repository-relationships para generar docs/graph/RELATIONSHIPS.md,
-conforme a su contrato y con evidencias del código analizado. Distingue
-relaciones respaldadas, pendientes de revisión y cuestiones sin resolver.
+conforme a su contrato y con evidencias del código analizado. Incluye solo
+relaciones respaldadas; comunica las cuestiones sin resolver en la PR, no
+en el documento del grafo.
 Sustenta las afirmaciones con rutas concretas y, cuando sea posible, líneas.
 No infieras requisitos ni intención de negocio no confirmados.
 No incluyas nombres de organizaciones cliente, datos de clientes ni referencias
 a proyectos reales o potenciales. Describe solo el código y su dominio ficticio.
 
-Si falta información, márcala [TODO] o [ASK USER]; no esperes una respuesta
+Si falta información, márcala [TODO] o [ASK USER] en los documentos de
+codebase o en la PR, no en RELATIONSHIPS.md; no esperes una respuesta
 interactiva ni inventes una. Incluye las preguntas pendientes en la PR.
 No incluyas el archivo temporal de scan, secretos, código ni otros archivos.
 No intentes borrar el scan: lo limpiará el workflow después de tu ejecución.
