@@ -11,7 +11,7 @@ permissions:
 skills:
   - skill: dsanchor/knowledge-base-poc/skills/acquire-codebase-knowledge@0205208ddd355a41ddf4936838748f74047f08fa
     # github-token: ${{ secrets.KNOWLEDGE_BASE_READ_TOKEN }}
-  - skill: dsanchor/knowledge-base-poc/skills/map-repository-relationships@e58e77026e92f706a7aa1ea811523e7db49b1619
+  - skill: dsanchor/knowledge-base-poc/skills/map-repository-relationships@c68399d6cbf295fdebf29b45e361f3d949beacf4
     # github-token: ${{ secrets.KNOWLEDGE_BASE_READ_TOKEN }}
 
 pre-agent-steps:
@@ -67,7 +67,8 @@ es la única excepción: la realiza el paso post-steps después de tu ejecución
 Usa map-repository-relationships para generar docs/graph/RELATIONSHIPS.md,
 conforme a su contrato y con evidencias del código analizado. Incluye solo
 relaciones respaldadas; comunica las cuestiones sin resolver en la PR, no
-en el documento del grafo.
+en el documento del grafo. Usa secciones y prosa clara, sin numerar relaciones
+ni exigir los nombres literales de los predicados de la ontología.
 Sustenta las afirmaciones con rutas concretas y, cuando sea posible, líneas.
 No infieras requisitos ni intención de negocio no confirmados.
 No incluyas nombres de organizaciones cliente, datos de clientes ni referencias
